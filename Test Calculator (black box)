@@ -1,0 +1,54 @@
+Posibile cazuri de testare (Black Box)
+Input           	Rezultat așteptat         Observație
+"1+1"	            "2.0"	                    corect
+"2+3*4"         	"14.0"                  	corect
+"10+5*4+3"       	"33.0"	                  corect
+"5/0"	           "Infinity" sau "ERROR"	    test de diviziune la zero
+"4+abc"         	"ERROR"                   	input invalid
+"-5+3"	          "-2.0"	                   verificare semn la început
+"2*(3+4)"        	??                        	nu se gestionează paranteze
+" 3 + 4 "	        "ERROR"                   	spații în expresie → split greșit
+
+
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+public class CalculatorTest {
+
+    @Test
+    void testSimpleOperations() {
+        assertEquals("2.0", Calculator.Run("1+1"));
+        assertEquals("14.0", Calculator.Run("2+3*4"));
+        assertEquals("33.0", Calculator.Run("10+5*4+3"));
+        assertEquals("-2.0", Calculator.Run("-5+3"));
+    }
+
+    @Test
+    void testDivisionByZero() {
+        assertEquals("Infinity", Calculator.Run("5/0"));
+    }
+
+    @Test
+    void testInvalidInput() {
+        assertEquals("ERROR", Calculator.Run("4+abc"));
+        assertEquals("ERROR", Calculator.Run(" 3 + 4 "));
+    }
+
+    @Test
+    void testSingleNumber() {
+        assertEquals("5.0", Calculator.Run("5"));
+    }
+}
+
+/*    Recomandări pentru îmbunătățiri
+
+Folosește trim() pentru a elimina spațiile înainte de procesare.
+
+Adaugă suport pentru paranteze.
+
+În loc să returnezi "ERROR" generic, poți arunca excepții mai descriptive (NumberFormatException, ArithmeticException).
+
+Evită variabila statică finalResult – folosește o variabilă locală în metoda Calculate.
+
+Poți optimiza recursivitatea pentru Calculate sau să implementezi un parser iterativ mai robust.   */
